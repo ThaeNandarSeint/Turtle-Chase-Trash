@@ -1,0 +1,6 @@
+# Request: ask the spawner to remove a trash turtle we have caught.
+string name
+---
+# Response: success=false if no trash with that name exists.
+bool success
+int32 score    # total trash collected so far

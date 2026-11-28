@@ -1,0 +1,6 @@
+# Request: change the patrol shape at runtime.
+string shape   # one of: square, triangle, circle, star
+float32 size   # half-width / radius of the shape in world units (> 0)
+---
+bool success
+string message # human-readable reason (useful when success=false)

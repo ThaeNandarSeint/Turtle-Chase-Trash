@@ -1,0 +1,27 @@
+# All parameters for the turtle_patrol system in one place.
+#
+# Format: the top-level key is the NODE NAME, then `ros__parameters`.
+# Values here override the defaults declared in the node's code.
+# Floats must be written with a decimal point (3.0, not 3), because ROS 2
+# parameters are strictly typed.
+
+trash_spawner:
+  ros__parameters:
+    spawn_period: 3.0     # seconds between spawns
+    max_trash: 4          # maximum trash alive at once
+    wall_margin: 1.0      # keep trash this far from the walls
+    publish_rate: 2.0     # Hz for /trash_spots
+
+patrol_controller:
+  ros__parameters:
+    shape: square         # square | triangle | circle | star
+    size: 3.0             # half side / radius, 0 < size <= 5.0
+    linear_gain: 1.5      # P-gain: forward speed per unit of distance
+    angular_gain: 6.0     # P-gain: turn rate per radian of heading error
+    max_speed: 2.0        # forward speed limit (units/s)
+    min_speed: 0.5        # forward speed floor, so it doesn't crawl near waypoints
+    catch_distance: 0.5   # how close counts as "caught"
+    waypoint_tolerance: 0.15  # how close counts as "reached a waypoint"
+    chase_enabled: true   # chase trash, or just keep patrolling
+    use_pen_colors: true  # green pen while patrolling, red while chasing
+    control_rate: 20.0    # Hz of the control loop (startup only)
